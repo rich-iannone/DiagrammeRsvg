@@ -1,6 +1,7 @@
 #' Export grViz graph as SVG with \code{V8}
 #' @description Use viz.js with \code{V8} to get the diagram rendered as SVG
-#' in R instead of the browser.
+#' in R instead of the browser. The exported SVG uses the width and height
+#' supplied to the widget. Graphviz supplies any unspecified dimension.
 #' @param gv htmlwidget to render as SVG.
 #' @return \code{string} of SVG XML text.
 #' @examples
@@ -45,5 +46,14 @@ export_svg <- function(gv){
             gv$x$config$engine,
             gv$x$config$options))
   
+  dimensions <- Filter(Negate(is.null), list(width = gv$width, height = gv$height))
+  if (length(dimensions)) {
+    document <- xml2::read_xml(svg, options = "NONET")
+    for (name in names(dimensions)) {
+      xml2::xml_set_attr(document, name, as.character(dimensions[[name]]))
+    }
+    svg <- as.character(document)
+  }
+
   return(svg)
 }

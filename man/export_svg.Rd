@@ -14,7 +14,8 @@ export_svg(gv)
 }
 \description{
 Use viz.js with \code{V8} to get the diagram rendered as SVG
-in R instead of the browser.
+in R instead of the browser. The exported SVG uses the width and height
+supplied to the widget. Graphviz supplies any unspecified dimension.
 }
 \examples{
 \dontrun{
