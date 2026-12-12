@@ -12,7 +12,8 @@ Maintainer: Richard Iannone <riannone@me.com>
 Description: Allows for export of DiagrammeR Graphviz objects to SVG.
 License: MIT + file LICENSE
 Imports:
-    V8 (>= 1.0)
+    V8 (>= 1.0),
+    xml2
 Suggests:
     DiagrammeR,
     knitr,
